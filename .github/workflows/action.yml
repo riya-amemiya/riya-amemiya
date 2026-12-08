@@ -33,7 +33,7 @@ jobs:
         with:
           filename: metrics.plugin.skyline.svg
           token: NOT_NEEDED
-          output_action: pull-request-squash
+          output_action: pull-request
           base: ""
           plugin_skyline: yes
           plugin_skyline_year: 2022

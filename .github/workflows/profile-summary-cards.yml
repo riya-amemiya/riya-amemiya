@@ -21,7 +21,7 @@ jobs:
         with:
           USERNAME: ${{ github.repository_owner }}
           AUTO_PUSH: false
-      - name: Open and merge pull request
+      - name: Open pull request
         env:
           GH_TOKEN: ${{ github.token }}
           BRANCH: profile-summary-cards-${{ github.run_id }}
@@ -36,4 +36,3 @@ jobs:
           git commit -m "Generate profile summary cards"
           git push origin "$BRANCH"
           gh pr create --base main --head "$BRANCH" --title "Generate profile summary cards" --body ""
-          gh pr merge "$BRANCH" --squash --delete-branch
