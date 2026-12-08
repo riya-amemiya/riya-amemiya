@@ -13,17 +13,18 @@ jobs:
       contents: write
       pull-requests: write
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: lowlighter/metrics@65836723097537a54cd8eb90f61839426b4266b6 # v3.34
         with:
           token: ${{ secrets.METRICS_TOKEN }}
-          output_action: pull-request
+          output_action: none
 
       - name: Full history calendar
         uses: lowlighter/metrics@65836723097537a54cd8eb90f61839426b4266b6 # v3.34
         with:
           filename: metrics.plugin.calendar.full.svg
           token: ${{ secrets.METRICS_TOKEN }}
-          output_action: pull-request
+          output_action: none
           base: ""
           plugin_calendar: yes
           plugin_calendar_limit: 0
@@ -33,12 +34,30 @@ jobs:
         with:
           filename: metrics.plugin.skyline.svg
           token: NOT_NEEDED
-          output_action: pull-request
+          output_action: none
           base: ""
           plugin_skyline: yes
           plugin_skyline_year: 2022
           plugin_skyline_frames: 6
           plugin_skyline_quality: 1
+
+      - name: Open pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: metrics-run-${{ github.run_id }}
+        run: |
+          sudo cp /metrics_renders/github-metrics.svg /metrics_renders/metrics.plugin.calendar.full.svg /metrics_renders/metrics.plugin.skyline.svg .
+          sudo chown "$(id -u):$(id -g)" github-metrics.svg metrics.plugin.calendar.full.svg metrics.plugin.skyline.svg
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$BRANCH"
+          git add github-metrics.svg metrics.plugin.calendar.full.svg metrics.plugin.skyline.svg
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git commit -m "Update metrics - [Skip GitHub Action]"
+          git push origin "$BRANCH"
+          gh pr create --base main --head "$BRANCH" --title "Update metrics - [Skip GitHub Action]" --body ""
 
 
 
