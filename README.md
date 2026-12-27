@@ -46,6 +46,20 @@ All of my changes are listed in [the V8 commit history](https://github.com/v8/v8
 | [v8-performance-viewer](https://github.com/riya-amemiya/v8-performance-viewer) | Runs the same benchmarks on multiple V8 versions and visualizes the speed difference on the web |
 | [v8-deep-dive](https://github.com/riya-amemiya/v8-deep-dive) | A single-page technical guide to V8 internals, memory management, Torque, arrays, and `Array.prototype.flat` |
  
+## 🧪 Temporal and Test262 Contributions
+ 
+I fix spec conformance bugs in boa-dev/temporal, a Rust implementation of Temporal, and add tests to Test262, the ECMAScript conformance test suite.
+ 
+| Repository | Change | Pull request |
+| --- | --- | --- |
+| [boa-dev/temporal](https://github.com/boa-dev/temporal) | Made duration strings with a field above `i64::MAX` throw a RangeError instead of wrapping to a negative duration | [#782](https://github.com/boa-dev/temporal/pull/782) |
+| [boa-dev/temporal](https://github.com/boa-dev/temporal) | Changed the default `offset` option of `ZonedDateTime::with` from `reject` to `prefer`, as the spec requires | [#783](https://github.com/boa-dev/temporal/pull/783) |
+| [boa-dev/temporal](https://github.com/boa-dev/temporal) | Made `PlainMonthDay::to_plain_date` validate `era` and `eraYear` when `year` is also given | [#801](https://github.com/boa-dev/temporal/pull/801) |
+| [tc39/test262](https://github.com/tc39/test262) | Added a test that `Temporal.Duration.from` rejects duration strings with a field of 2^64 - 1 | [#5216](https://github.com/tc39/test262/pull/5216) |
+| [tc39/test262](https://github.com/tc39/test262) | Added a test that `Intl.DateTimeFormat` ignores the `islamic-rgsa` calendar, and updated the fallback test for `islamic` | [#5217](https://github.com/tc39/test262/pull/5217) |
+ 
+All of my merged changes are listed in the commit histories of [boa-dev/temporal](https://github.com/boa-dev/temporal/commits/main/?author=riya-amemiya) and [Test262](https://github.com/tc39/test262/commits/main/?author=riya-amemiya).
+ 
 ## 📦 My OSS
  
 | Repository | Description | Package |

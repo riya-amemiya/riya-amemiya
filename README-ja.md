@@ -46,6 +46,20 @@ V8 の Builtin の高速化と不具合修正をしています。<br/>
 | [v8-performance-viewer](https://github.com/riya-amemiya/v8-performance-viewer) | 複数の V8 バージョンで同じベンチマークを実行し、速度差を Web で可視化 |
 | [v8-deep-dive](https://github.com/riya-amemiya/v8-deep-dive) | V8 の内部実装、メモリ管理、Torque、配列、`Array.prototype.flat` を解説する単一ページの技術資料 |
  
+## 🧪 Temporal と Test262 へのコントリビューション
+ 
+Temporal の Rust 実装である boa-dev/temporal で仕様と異なる挙動を修正し、ECMAScript の適合性テストである Test262 にテストを追加しています。
+ 
+| リポジトリ | 変更 | PR |
+| --- | --- | --- |
+| [boa-dev/temporal](https://github.com/boa-dev/temporal) | `i64::MAX` を超える値を含む期間の文字列が負の期間に変わる不具合を修正し、RangeError を返すように変更 | [#782](https://github.com/boa-dev/temporal/pull/782) |
+| [boa-dev/temporal](https://github.com/boa-dev/temporal) | `ZonedDateTime::with` の `offset` オプションの既定値を、仕様どおり `reject` から `prefer` に変更 | [#783](https://github.com/boa-dev/temporal/pull/783) |
+| [boa-dev/temporal](https://github.com/boa-dev/temporal) | `PlainMonthDay::to_plain_date` で、`year` と一緒に渡された `era` と `eraYear` も検証するように修正 | [#801](https://github.com/boa-dev/temporal/pull/801) |
+| [tc39/test262](https://github.com/tc39/test262) | `Temporal.Duration.from` が 2^64 - 1 の値を含む期間の文字列を拒否することを確かめるテストを追加 | [#5216](https://github.com/tc39/test262/pull/5216) |
+| [tc39/test262](https://github.com/tc39/test262) | `Intl.DateTimeFormat` が `islamic-rgsa` 暦を無視することを確かめるテストを追加し、`islamic` 暦の代替を確かめるテストを更新 | [#5217](https://github.com/tc39/test262/pull/5217) |
+ 
+マージされたすべての変更は [boa-dev/temporal](https://github.com/boa-dev/temporal/commits/main/?author=riya-amemiya) と [Test262](https://github.com/tc39/test262/commits/main/?author=riya-amemiya) のコミット履歴で確認できます。
+ 
 ## 📦 自作 OSS
  
 | リポジトリ | 説明 | パッケージ |
