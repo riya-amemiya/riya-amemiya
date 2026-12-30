@@ -8,25 +8,25 @@
 [![Slides](https://img.shields.io/badge/Slides-2B90B6?style=for-the-badge&logo=slidev&logoColor=white)](https://riya-amemiya.github.io/amemiya_riya_slide_data/)
 [![Links](https://img.shields.io/badge/Links-334155?style=for-the-badge)](https://riya-amemiya-links.tokidux.com/)
 [![Sponsor](https://img.shields.io/badge/Sponsor-EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/riya-amemiya)
- 
+
 [![wakatime](https://wakatime.com/badge/user/eae142f3-5e4b-4e20-b3ca-d5d6d5a13e07.svg)](https://wakatime.com/@eae142f3-5e4b-4e20-b3ca-d5d6d5a13e07)
- 
+
 [日本語](./README-ja.md) | **English**
- 
+
 </div>
 
 ## 👋 About
- 
+
 Hi, I'm Riya.<br/>
 I work as a Platform Engineer at Dinii Inc.<br/>
 As a V8 contributor, I mainly work on speeding up `Array.prototype` builtins.<br/>
 I also help run conferences as a TSKaigi staff member, write articles on Zenn, and speak at meetups and conferences.
- 
+
 ## ⚙️ V8 Contributions
- 
+
 I work on performance improvements and bug fixes for V8 builtins.<br/>
 The background and benchmark results of each optimization are written up on Zenn (in Japanese).
- 
+
 | Target | Change | Result | Article |
 | --- | --- | --- | --- |
 | `Array.prototype.flat` | Added a Torque fast path | Up to ~5x faster | [Zenn](https://zenn.dev/dinii/articles/675d47a6c21c83) |
@@ -34,22 +34,22 @@ The background and benchmark results of each optimization are written up on Zenn
 | `Array.prototype.copyWithin` | Added a Torque fast path | Up to ~450x faster | [Zenn](https://zenn.dev/dinii/articles/a272b7c3b60ab8) |
 | `Array.prototype.fill` | Skipped per-element stores for Smi and double values | Up to ~7x faster | [Zenn](https://zenn.dev/dinii/articles/5b8edc7856c25b) |
 | `Array.prototype.lastIndexOf` | Specialized by ElementsKind | Up to ~26000x faster | [Zenn](https://zenn.dev/dinii/articles/2f66b147007cf8) |
- 
+
 Beyond performance work, my changes include fixes for `Intl.DateTimeFormat` and Temporal, and support for spread arguments in direct eval.<br/>
 All of my changes are listed in [the V8 commit history](https://github.com/v8/v8/commits/main/?author=riya-amemiya).
- 
+
 ### V8 Tools
- 
+
 | Repository | Description |
 | --- | --- |
 | [vscode-torque-fork](https://github.com/riya-amemiya/vscode-torque-fork) | VS Code extension for V8 Torque. Runs a Torque compiler written in Rust as WebAssembly to provide go to definition, completion, diagnostics, and formatting |
 | [v8-performance-viewer](https://github.com/riya-amemiya/v8-performance-viewer) | Runs the same benchmarks on multiple V8 versions and visualizes the speed difference on the web |
 | [v8-deep-dive](https://github.com/riya-amemiya/v8-deep-dive) | A single-page technical guide to V8 internals, memory management, Torque, arrays, and `Array.prototype.flat` |
- 
+
 ## 🧪 Temporal and Test262 Contributions
- 
+
 I fix spec conformance bugs in boa-dev/temporal, a Rust implementation of Temporal, and add tests to Test262, the ECMAScript conformance test suite.
- 
+
 | Repository | Change | Pull request |
 | --- | --- | --- |
 | [boa-dev/temporal](https://github.com/boa-dev/temporal) | Made duration strings with a field above `i64::MAX` throw a RangeError instead of wrapping to a negative duration | [#782](https://github.com/boa-dev/temporal/pull/782) |
@@ -57,11 +57,11 @@ I fix spec conformance bugs in boa-dev/temporal, a Rust implementation of Tempor
 | [boa-dev/temporal](https://github.com/boa-dev/temporal) | Made `PlainMonthDay::to_plain_date` validate `era` and `eraYear` when `year` is also given | [#801](https://github.com/boa-dev/temporal/pull/801) |
 | [tc39/test262](https://github.com/tc39/test262) | Added a test that `Temporal.Duration.from` rejects duration strings with a field of 2^64 - 1 | [#5216](https://github.com/tc39/test262/pull/5216) |
 | [tc39/test262](https://github.com/tc39/test262) | Added a test that `Intl.DateTimeFormat` ignores the `islamic-rgsa` calendar, and updated the fallback test for `islamic` | [#5217](https://github.com/tc39/test262/pull/5217) |
- 
+
 All of my merged changes are listed in the commit histories of [boa-dev/temporal](https://github.com/boa-dev/temporal/commits/main/?author=riya-amemiya) and [Test262](https://github.com/tc39/test262/commits/main/?author=riya-amemiya).
- 
+
 ## 📦 My OSS
- 
+
 | Repository | Description | Package |
 | --- | --- | --- |
 | [UMT](https://github.com/riya-amemiya/UMT) | A dependency-free collection of useful functions. The TypeScript implementation is the source of truth, with ports for Python, Rust, and WebAssembly | [![npm](https://img.shields.io/npm/v/umt?style=flat-square&logo=npm&label=umt)](https://www.npmjs.com/package/umt) |
@@ -81,11 +81,11 @@ All of my merged changes are listed in the commit histories of [boa-dev/temporal
 | [decodin](https://github.com/riya-amemiya/decodin) | A dependency-free UTF-8 decoder for Rust that reads one character at a time. Tells invalid bytes from a character that is cut off at the end of the input | [![crates.io](https://img.shields.io/crates/v/decodin?style=flat-square&logo=rust&label=decodin)](https://crates.io/crates/decodin) |
 | [Dartel](https://github.com/riya-amemiya/Dartel) | A fast terminal emulator written in Rust that renders on the GPU with wgpu. Runs on Apple Silicon macOS and x86_64 Linux | [![GitHub Release](https://img.shields.io/github/v/release/riya-amemiya/Dartel?style=flat-square&logo=github&label=Dartel)](https://github.com/riya-amemiya/Dartel/releases) |
 | [links](https://github.com/riya-amemiya/links) | Links to my accounts | [Web](https://riya-amemiya-links.tokidux.com/) |
- 
+
 ## 🎤 Talks
- 
+
 All slides are available at [amemiya_riya_slide_data](https://riya-amemiya.github.io/amemiya_riya_slide_data/). The talks are in Japanese.
- 
+
 | Topic | Title |
 | --- | --- |
 | V8 | [V8のArray.prototype.flatを最大約20倍速くするまでと、巨大OSSへの大規模コミットの道のり](https://riya-amemiya.github.io/amemiya_riya_slide_data/v8_array_flat/) |
@@ -98,45 +98,46 @@ All slides are available at [amemiya_riya_slide_data](https://riya-amemiya.githu
 | TypeScript | [IsAny はなぜ any だけを見抜けるのか](https://riya-amemiya.github.io/amemiya_riya_slide_data/typescript_isany/) |
 | HTML | [「え？！それ今ではHTMLだけでできるの！？」驚きの進化を遂げたモダンHTML](https://riya-amemiya.github.io/amemiya_riya_slide_data/frontend_conf_kansai_2025/) |
 | CSS | [「え？！それ今ではCSSだけでできるの！？」驚きの進化を遂げたモダンCSS](https://riya-amemiya.github.io/amemiya_riya_slide_data/frontend_conf_hokkaido_2025/) |
- 
+
 ## ✍️ Writing
- 
+
 I write articles in Japanese on [Zenn](https://zenn.dev/riya_amemiya).<br/>
 The drafts are managed in [amemiya_riya_zenn_data](https://github.com/riya-amemiya/amemiya_riya_zenn_data).<br/>
 Articles about V8 optimizations are listed in [V8 Contributions](#️-v8-contributions) above.
- 
+
 - [最近のHTMLを改めてちゃんと学んでみた](https://zenn.dev/dinii/articles/16b3e71b580b6c)
 - [最近のCSSを改めてちゃんと学んでみた](https://zenn.dev/gmomedia/articles/6ed3718b4c6bc1)
 - [え？まだgit checkoutしてるの？](https://zenn.dev/gmomedia/articles/d9366fa84aadfd)
 - [TryHackMeでHackerになった話](https://zenn.dev/gmomedia/articles/6a90805a1e9936)
 - [git rebaseが難しすぎたので、自動化CLI作った](https://zenn.dev/riya_amemiya/articles/c080705b331456)
 - [V8に初めてパッチを出すための手引き](https://zenn.dev/riya_amemiya/articles/44e6ed7d381304)
+
 ## 🛠️ Tech Stack
- 
+
 My area of expertise is web frontend, especially TypeScript and React.
- 
+
 | Area | Technologies |
 | --- | --- |
-| Languages | ![Languages](https://go-skill-icons.vercel.app/api/icons?i=ts,js,python,rust,go,cpp,c,zig,ruby,php,html,css,sass,wasm,graphql&perline=8) |
-| Frontend | ![Frontend](https://go-skill-icons.vercel.app/api/icons?i=react,nextjs,remix,astro,gatsby,angular,redux,jquery,tailwindcss,mui,bootstrap&perline=8) |
-| Backend | ![Backend](https://go-skill-icons.vercel.app/api/icons?i=nodejs,express,nestjs,django,flask,fastapi,rails,laravel,rocket&perline=8) |
-| Databases and ORM (not my strongest area) | ![Databases and ORM](https://go-skill-icons.vercel.app/api/icons?i=postgresql,mysql,sqlite,redis,prisma&perline=8) |
-| Infrastructure | ![Infrastructure](https://go-skill-icons.vercel.app/api/icons?i=gcp,firebase,supabase,vercel,cloudflare,docker&perline=8) |
-| Testing | ![Tests](https://go-skill-icons.vercel.app/api/icons?i=jest,cypress&perline=8) |
-| Dev Tools | ![Tools](https://go-skill-icons.vercel.app/api/icons?i=git,github,ghactions,npm,yarn,pnpm,bun,webpack,vite,babel&perline=8) |
-| Editors and Design | ![Editors and Design](https://go-skill-icons.vercel.app/api/icons?i=vscode,vim,figma,notion&perline=8) |
-| OS | ![OS](https://go-skill-icons.vercel.app/api/icons?i=apple,linux,ubuntu,kali,windows&perline=8) |
- 
+| Languages | ![Languages](https://skillicons.dev/icons?i=ts,js,python,rust,go,cpp,c,zig,ruby,php,html,css,sass,wasm,graphql&perline=8) |
+| Frontend | ![Frontend](https://skillicons.dev/icons?i=react,nextjs,remix,astro,gatsby,angular,redux,jquery,tailwindcss,mui,bootstrap&perline=8) |
+| Backend | ![Backend](https://skillicons.dev/icons?i=nodejs,express,nestjs,django,flask,fastapi,rails,laravel,rocket&perline=8) |
+| Databases and ORM (not my strongest area) | ![Databases and ORM](https://skillicons.dev/icons?i=postgresql,mysql,sqlite,redis,prisma&perline=8) |
+| Infrastructure | ![Infrastructure](https://skillicons.dev/icons?i=gcp,firebase,supabase,vercel,cloudflare,docker&perline=8) |
+| Testing | ![Tests](https://skillicons.dev/icons?i=vitest,jest,cypress&perline=8) |
+| Dev Tools | ![Tools](https://skillicons.dev/icons?i=git,github,ghactions,npm,yarn,pnpm,bun,webpack,vite,babel&perline=8) |
+| Editors and Design | ![Editors and Design](https://skillicons.dev/icons?i=vscode,vim,figma,notion&perline=8) |
+| OS | ![OS](https://skillicons.dev/icons?i=apple,linux,ubuntu,kali,windows&perline=8) |
+
 ## 🎓 Certifications
- 
+
 | Certification | |
 | --- | --- |
 | JDLA Deep Learning for GENERAL (2023#4) | <img src="./img/general2023_4_regular.png" alt="JDLA Deep Learning for GENERAL" width="160" /> |
 | Python 3 Certified Practical Engineer | Passed |
 | TryHackMe | <img src="https://tryhackme-badges.s3.amazonaws.com/riyaamemiya.png" alt="TryHackMe" /> |
- 
+
 ## 📊 GitHub Stats
- 
+
 <div align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/riya-amemiya/riya-amemiya/main/profile-summary-card-output/github_dark/0-profile-details.svg" />
@@ -157,6 +158,6 @@ My area of expertise is web frontend, especially TypeScript and React.
 <summary>Contribution calendar</summary>
 
 ![Metrics](./metrics.plugin.calendar.full.svg)
- 
+
 </details>
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:3178C6,100:4B8BF5&height=120&section=footer" alt="" width="100%" />
